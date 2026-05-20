@@ -1,0 +1,137 @@
+Command: ninja flash
+[1/5] C:\windows\system32\cmd.exe /C "cd /D C:\Espressif\frameworks\esp-idf-v5.5.4\examples\esp-dev-kits-master\examples\esp32-p4-eye1\examples\factory_demo\build\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.4/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Espressif/frameworks/esp-idf-v5.5.4/examples/esp-dev-kits-master/examples/esp32-p4-eye1/examples/factory_demo/build/partition_table/partition-table.bin C:/Espressif/frameworks/esp-idf-v5.5.4/examples/esp-dev-kits-master/examples/esp32-p4-eye1/examples/factory_demo/build/factory_demo.bin"
+factory_demo.bin binary size 0x421340 bytes. Smallest app partition is 0xa00000 bytes. 0x5decc0 bytes (59%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\windows\system32\cmd.exe /C "cd /D C:\Espressif\frameworks\esp-idf-v5.5.4\examples\esp-dev-kits-master\examples\esp32-p4-eye1\examples\factory_demo\build\bootloader\esp-idf\esptool_py && C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.4/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x2000 C:/Espressif/frameworks/esp-idf-v5.5.4/examples/esp-dev-kits-master/examples/esp32-p4-eye1/examples/factory_demo/build/bootloader/bootloader.bin"
+Bootloader binary size 0x5980 bytes. 0x680 bytes (7%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] C:\windows\system32\cmd.exe /C "cd /D C:\Espressif\frameworks\esp-idf-v5.5.4\components\esptool_py && C:\Espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/Espressif/frameworks/esp-idf-v5.5.4 -D SERIAL_TOOL=C:/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;;C:/Espressif/frameworks/esp-idf-v5.5.4/components/esptool_py/esptool/esptool.py;--chip;esp32p4 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=C:/Espressif/frameworks/esp-idf-v5.5.4/examples/esp-dev-kits-master/examples/esp32-p4-eye1/examples/factory_demo/build -P C:/Espressif/frameworks/esp-idf-v5.5.4/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32p4 -p COM4 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 16MB 0x2000 bootloader/bootloader.bin 0x10000 factory_demo.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.12.dev1
+Serial port COM4
+Connecting...
+Chip is ESP32-P4 (revision v1.3)
+Features: High-Performance MCU
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 30:ed:a0:e2:1d:20
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00002000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x00431fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 22912 bytes to 14251...
+Writing at 0x00002000... (100 %)
+Wrote 22912 bytes (14251 compressed) at 0x00002000 in 0.2 seconds (effective 934.4 kbit/s)...
+Hash of data verified.
+Compressed 4330304 bytes to 1549167...
+Writing at 0x00010000... (1 %)
+Writing at 0x0002da0b... (2 %)
+Writing at 0x0003f63a... (3 %)
+Writing at 0x0004b4d8... (4 %)
+Writing at 0x000d1cad... (5 %)
+Writing at 0x000d9f80... (6 %)
+Writing at 0x00108dac... (7 %)
+Writing at 0x001715a0... (8 %)
+Writing at 0x0017645d... (9 %)
+Writing at 0x0017b865... (10 %)
+Writing at 0x0018181b... (11 %)
+Writing at 0x001877d7... (12 %)
+Writing at 0x0018de25... (13 %)
+Writing at 0x00196210... (14 %)
+Writing at 0x001a195e... (15 %)
+Writing at 0x001a7966... (16 %)
+Writing at 0x001ad4c4... (17 %)
+Writing at 0x001b266a... (18 %)
+Writing at 0x001b7c7c... (20 %)
+Writing at 0x001bdc7e... (21 %)
+Writing at 0x001c3b4c... (22 %)
+Writing at 0x001c978b... (23 %)
+Writing at 0x001cf964... (24 %)
+Writing at 0x001d52a0... (25 %)
+Writing at 0x001dabe8... (26 %)
+Writing at 0x001dfc95... (27 %)
+Writing at 0x001e6018... (28 %)
+Writing at 0x001ebf38... (29 %)
+Writing at 0x001f2029... (30 %)
+Writing at 0x001f7c02... (31 %)
+Writing at 0x001fe90d... (32 %)
+Writing at 0x00213659... (33 %)
+Writing at 0x0021915f... (34 %)
+Writing at 0x0021e8d2... (35 %)
+Writing at 0x00223cf8... (36 %)
+Writing at 0x0022913b... (37 %)
+Writing at 0x0022f7dc... (38 %)
+Writing at 0x00234e26... (40 %)
+Writing at 0x0023a9a4... (41 %)
+Writing at 0x00240e8d... (42 %)
+Writing at 0x00246868... (43 %)
+Writing at 0x0024be0e... (44 %)
+Writing at 0x00250d94... (45 %)
+Writing at 0x002575b9... (46 %)
+Writing at 0x0025d3f7... (47 %)
+Writing at 0x00263521... (48 %)
+Writing at 0x00269067... (49 %)
+Writing at 0x00275526... (50 %)
+Writing at 0x002814fc... (51 %)
+Writing at 0x0028b119... (52 %)
+Writing at 0x002925a3... (53 %)
+Writing at 0x00299a25... (54 %)
+Writing at 0x002a1486... (55 %)
+Writing at 0x002a95d3... (56 %)
+Writing at 0x002b1512... (57 %)
+Writing at 0x002b937e... (58 %)
+Writing at 0x002c2f35... (60 %)
+Writing at 0x002ca104... (61 %)
+Writing at 0x002d1a43... (62 %)
+Writing at 0x002d7f92... (63 %)
+Writing at 0x002e02e5... (64 %)
+Writing at 0x002e701a... (65 %)
+Writing at 0x002f0cdb... (66 %)
+Writing at 0x002faaca... (67 %)
+Writing at 0x00303232... (68 %)
+Writing at 0x0031e029... (69 %)
+Writing at 0x00364df7... (70 %)
+Writing at 0x0036ba0a... (71 %)
+Writing at 0x003729b5... (72 %)
+Writing at 0x0037a266... (73 %)
+Writing at 0x003811e6... (74 %)
+Writing at 0x00387856... (75 %)
+Writing at 0x0038eacf... (76 %)
+Writing at 0x00395080... (77 %)
+Writing at 0x0039b78f... (78 %)
+Writing at 0x003a22be... (80 %)
+Writing at 0x003a8912... (81 %)
+Writing at 0x003b0a58... (82 %)
+Writing at 0x003b8b7a... (83 %)
+Writing at 0x003c1696... (84 %)
+Writing at 0x003c9938... (85 %)
+Writing at 0x003cfcb8... (86 %)
+Writing at 0x003d6b1e... (87 %)
+Writing at 0x003de522... (88 %)
+Writing at 0x003e66fa... (89 %)
+Writing at 0x003edc8c... (90 %)
+Writing at 0x003f48a4... (91 %)
+Writing at 0x003fa69a... (92 %)
+Writing at 0x0040044c... (93 %)
+Writing at 0x0040859d... (94 %)
+Writing at 0x0040f6ba... (95 %)
+Writing at 0x004166c3... (96 %)
+Writing at 0x0041d235... (97 %)
+Writing at 0x00423fce... (98 %)
+Writing at 0x0042b38d... (100 %)
+Wrote 4330304 bytes (1549167 compressed) at 0x00010000 in 15.9 seconds (effective 2172.4 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 105...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (105 compressed) at 0x00008000 in 0.0 seconds (effective 584.5 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
